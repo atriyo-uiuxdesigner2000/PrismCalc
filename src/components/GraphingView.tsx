@@ -764,7 +764,7 @@ export const GraphingView: React.FC<GraphingViewProps> = ({
       <div className="lg:col-span-8 bg-[#0E131D] border border-slate-800/90 rounded-2xl p-3 flex flex-col">
         <div
           ref={containerRef}
-          className="relative flex-1 min-h-[440px] lg:min-h-[580px] rounded-xl overflow-hidden border border-slate-800/80 bg-[#080B10]"
+          className="relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-[580px] rounded-xl overflow-hidden border border-slate-800/80 bg-[#080B10]"
         >
           <canvas
             ref={canvasRef}

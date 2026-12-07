@@ -38,26 +38,26 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-slate-100 flex flex-col">
+    <div className="app-shell-dvh bg-[#080B10] text-slate-100 flex flex-col">
       {/* Top Navigation Bar (3-zone contract) */}
-      <header className="border-b border-slate-800/80 bg-[#0B0F17]/95 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
+      <header className="border-b border-slate-800/80 bg-[#0B0F17]/95 sticky top-0 z-30 safe-header-insets">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-11 sm:h-14 flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('calculator')}
-            className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+            className="text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
           >
             PrismCalc
           </button>
 
           {/* Zone 2: Primary Navigation Links */}
-          <nav className="flex items-center gap-6 sm:gap-8 h-full" aria-label="Workspace modes">
+          <nav className="flex items-center gap-4 sm:gap-8 h-full" aria-label="Workspace modes">
             {(
               [
-                { id: 'calculator', label: 'Calculator' },
-                { id: 'graphing', label: 'Graphing' },
-                { id: 'units', label: 'Unit Converter' },
+                { id: 'calculator', label: 'Calculator', mobileLabel: 'Calc' },
+                { id: 'graphing', label: 'Graphing', mobileLabel: 'Graph' },
+                { id: 'units', label: 'Unit Converter', mobileLabel: 'Units' },
               ] as const
             ).map((tab) => {
               const isActive = activeTab === tab.id;
@@ -66,11 +66,12 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative h-full flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-cyan-300 ${
+                  className={`relative h-full flex items-center text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-cyan-300 ${
                     isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <span>{tab.label}</span>
+                  <span className="sm:hidden">{tab.mobileLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
@@ -87,7 +88,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowShortcuts(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-slate-200 bg-[#151C2B] border border-slate-800 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              aria-label="Keyboard shortcuts"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-medium text-slate-200 bg-[#151C2B] border border-slate-800 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
               <span className="hidden sm:inline">Shortcuts</span>
@@ -97,7 +99,7 @@ export default function App() {
       </header>
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto safe-main-insets pt-2 sm:pt-6">
         {activeTab === 'calculator' && (
           <CalculatorView
             angleMode={calcAngleMode}

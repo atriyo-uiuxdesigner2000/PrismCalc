@@ -125,7 +125,7 @@ export const UnitConverterView: React.FC = () => {
   const hasValidInput = fromInput.trim() !== '' && Number.isFinite(numericFrom);
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto w-full space-y-5 sm:space-y-6">
       {/* Category Selector */}
       <div className="bg-[#0E131D] border border-slate-800/90 rounded-2xl p-3">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Unit categories">
