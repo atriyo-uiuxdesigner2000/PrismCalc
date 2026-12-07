@@ -1,0 +1,6 @@
+{
+  "name": "PrismCalc",
+  "description": "Clean dark-mode scientific calculator with interactive graphing, complex number arithmetic, and unit conversions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
